@@ -66,16 +66,18 @@ export default function KeywordPage({ params }: { params: { slug: string } }) {
         <div className="ray-main">
           <section className="ray-sum" data-reveal>
             <h2>{p.kw} 핵심 요약</h2>
-            <p>{r.summary}</p>
+            <p>{c.story.open[1]}</p>
             <dl>{c.specs.slice(0, 4).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           </section>
-          <article className="ray-article">
-            {r.sections.map((x, i) => (
+          <article className="ray-article story">
+            <p>{c.story.open[0]}</p>
+            {c.story.sections.map((x, i) => (
               <section key={i}>
-                <h2><span>{String(i + 1).padStart(2, '0')}</span>{x.h}</h2>
-                <p>{x.p}</p>
+                <h2>{x.h}</h2>
+                {x.p.map((y, k) => <p key={k}>{y}</p>)}
               </section>
             ))}
+            <p>{c.story.close}</p>
           </article>
           <section className="ray-faq" id="faq">
             <h2>{p.kw} 자주 묻는 질문</h2>
