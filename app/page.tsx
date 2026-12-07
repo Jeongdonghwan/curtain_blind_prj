@@ -1,13 +1,22 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { cityHubs, pagePath } from '../lib/data';
-import { getPosts, postPath } from '../lib/blog';
-import { CONTACT } from '../lib/site';
-import { faqJsonLd, itemListJsonLd } from '../lib/jsonld';
+import { getPosts, postPath, postEncodedPath } from '../lib/blog';
+import { BRAND, CONTACT } from '../lib/site';
+import { faqJsonLd, itemListJsonLd, ogImages, pathListJsonLd } from '../lib/jsonld';
 import { CATEGORIES, CAT_COVER, PHOTOS, photo, shortName } from '../lib/photos';
 import { Actions, FixedLinks, IconArrow, JsonLd, LightScale, SectionHead, Trio } from '../components/Common';
 
-export const metadata: Metadata = { alternates: { canonical: '/', types: { 'application/rss+xml': '/rss.xml' } } };
+// WEBBLOG=1(서브도메인 블로그) 빌드: 메인 첫 화면 + 바로 아래 최근 글. webblog_out.py 가 data-webblog-home 이 있는 index.html 만 남긴다
+const BH_TITLE = '디자인그리다 블로그 | 커튼·블라인드 고르는 법';
+const BH_DESC = '디자인그리다가 쓰는 커튼·블라인드 블로그입니다. 암막 원단, 커튼 길이 재는 법, 레일, 블라인드 종류 비교를 정리합니다.';
+const BH_OG = ogImages('blog', '디자인그리다 블로그');
+export const metadata: Metadata = process.env.WEBBLOG ? {
+  title: BH_TITLE, description: BH_DESC,
+  alternates: { canonical: '/', types: { 'application/rss+xml': '/rss.xml' } },
+  openGraph: { type: 'website', siteName: BRAND, locale: 'ko_KR', title: BH_TITLE, description: BH_DESC, url: '/', images: BH_OG },
+  twitter: { card: 'summary_large_image', title: BH_TITLE, description: BH_DESC, images: BH_OG },
+} : { alternates: { canonical: '/', types: { 'application/rss+xml': '/rss.xml' } } };
 
 // 홈페이지(design8282.com) 무료 방문견적 신청서 기준 절차
 const STEPS = [
@@ -36,7 +45,51 @@ const FAQ = [
 const RAIL = PHOTOS.filter((p) => p.shape === 'wide');
 const HERO = ['/img/curtain-hj-darkgrey.jpg', '/img/sq-combi-woodlook.jpg', '/img/sq-wood-plus-920.jpg'].map(photo);
 
+function BlogHome() {
+  const posts = getPosts();
+  return (
+    <main data-webblog-home>
+      <JsonLd data={pathListJsonLd(posts.slice(0, 30).map((p) => ({ name: p.title, path: postEncodedPath(p) })))} />
+      <section className="hero">
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            {/* 첫 줄이 메인 문구보다 길어 1280 에서 두 줄을 넘지 않게 글자만 줄임 */}
+            <h1 className="hero-title" style={{ fontSize: 'clamp(2.1rem, 3.4vw, 2.7rem)' }}><span>디자인그리다 블로그,</span><span>창 재기 전에 읽는 글</span></h1>
+            <p className="hero-lead">원단, 길이, 레일, 블라인드 방식처럼 실측 전에 자주 받는 질문을 한 편에 하나씩 답합니다.</p>
+            <Actions />
+            <dl className="hero-specs">
+              <div><dt>매장</dt><dd>공장직영 디자인그리다</dd></div>
+              <div><dt>방문 견적</dt><dd>무료 신청</dd></div>
+              <div><dt>상담 시간</dt><dd>07–21시 · 연중무휴</dd></div>
+            </dl>
+          </div>
+          <Trio eager pics={HERO.map((p, i) => ({ file: p.file, w: p.w, h: p.h, alt: `디자인그리다 ${p.cat} ${shortName(p)} 제품 사진${i === 0 ? ' — 암막커튼' : ''}`, cap: `${shortName(p)} · ${p.cat}` }))} />
+        </div>
+        <p className="wrap hero-credit">사진 · 디자인그리다 홈페이지 제품 사진</p>
+      </section>
+      <div className="wrap content">
+        <section className="sec">
+          <SectionHead title="최신 블로그" sub={`${posts.length}편 · 새 글이 위에 옵니다.`} />
+          <ul className="post-list reveal-group">
+            {posts.slice(0, 20).map((p) => (
+              <li key={p.slug}>
+                <Link href={postPath(p)}>
+                  <time dateTime={p.publishedAt}>{p.publishedAt.replace(/-/g, '.')}</time>
+                  <strong>{p.title}</strong>
+                  <span>{p.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p data-reveal><Link href="/blog/" className="more">전체 글 보기 <IconArrow /></Link></p>
+        </section>
+      </div>
+    </main>
+  );
+}
+
 export default function Home() {
+  if (process.env.WEBBLOG) return <BlogHome />;
   const hubs = cityHubs();
   const posts = getPosts().slice(0, 4);
   return (
