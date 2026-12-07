@@ -5,8 +5,8 @@ import { breadcrumbJsonLd, ogImages, pathListJsonLd } from '../../lib/jsonld';
 import { Actions, JsonLd } from '../../components/Common';
 import { BRAND } from '../../lib/site';
 
-const TITLE = `커튼·블라인드 고르는 법 | ${BRAND}`;
-const DESC = '암막 원단 차이, 커튼 길이 재는 법, 레일과 봉, 콤비·우드·버티컬블라인드 비교, 세탁과 관리까지 커튼·블라인드를 고르기 전에 궁금한 것을 하나씩 정리합니다.';
+const TITLE = process.env.WEBBLOG ? '충주·수원·용인·전주·세종 롤블라인드·암막커튼·커튼 | 디자인그리다' : `커튼·블라인드 고르는 법 | ${BRAND}`;
+const DESC = process.env.WEBBLOG ? '충주·수원·용인·전주·대전·청주·세종·천안·아산 롤블라인드·암막커튼·콤비블라인드·커튼설치 전체 글. 실측과 원단 고르는 법, 디자인그리다' : '암막 원단 차이, 커튼 길이 재는 법, 레일과 봉, 콤비·우드·버티컬블라인드 비교, 세탁과 관리까지 커튼·블라인드를 고르기 전에 궁금한 것을 하나씩 정리합니다.';
 const og = ogImages('blog', '커튼·블라인드 고르는 법');
 export const metadata: Metadata = {
   title: TITLE,
