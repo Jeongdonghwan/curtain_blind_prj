@@ -8,8 +8,8 @@ import { CATEGORIES, CAT_COVER, PHOTOS, photo, shortName } from '../lib/photos';
 import { Actions, FixedLinks, IconArrow, JsonLd, LightScale, SectionHead, Trio } from '../components/Common';
 
 // WEBBLOG=1(서브도메인 블로그) 빌드: 메인 첫 화면 + 바로 아래 최근 글. webblog_out.py 가 data-webblog-home 이 있는 index.html 만 남긴다
-const BH_TITLE = '디자인그리다 블로그 | 커튼·블라인드 고르는 법';
-const BH_DESC = '디자인그리다가 쓰는 커튼·블라인드 블로그입니다. 암막 원단, 커튼 길이 재는 법, 레일, 블라인드 종류 비교를 정리합니다.';
+const BH_TITLE = '대전·청주·세종·천안·아산 블라인드·암막커튼·커튼 | 디자인그리다';
+const BH_DESC = '대전·청주·세종·천안·아산·충주·수원·용인·전주 블라인드·암막커튼·커튼·롤블라인드·콤비블라인드·블라인드설치·커튼설치. 실측 설치, 디자인그리다';
 const BH_OG = ogImages('blog', '디자인그리다 블로그');
 export const metadata: Metadata = process.env.WEBBLOG ? {
   title: BH_TITLE, description: BH_DESC,
