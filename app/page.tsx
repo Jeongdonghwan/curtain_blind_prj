@@ -6,6 +6,7 @@ import { BRAND, CONTACT } from '../lib/site';
 import { faqJsonLd, itemListJsonLd, ogImages, pathListJsonLd } from '../lib/jsonld';
 import { CATEGORIES, CAT_COVER, PHOTOS, photo, shortName } from '../lib/photos';
 import { Actions, FixedLinks, IconArrow, JsonLd, LightScale, SectionHead, Trio } from '../components/Common';
+import HomeMoreLinks from '../components/HomeMoreLinks';
 
 // WEBBLOG=1(서브도메인 블로그) 빌드: 메인 첫 화면 + 바로 아래 최근 글. webblog_out.py 가 data-webblog-home 이 있는 index.html 만 남긴다
 const BH_TITLE = '대전·청주·세종·천안·아산 블라인드·암막커튼·커튼 | 디자인그리다';
@@ -212,6 +213,8 @@ export default function Home() {
           <div className="faq">{FAQ.map((f) => <details key={f.q} data-reveal><summary>{f.q}<i /></summary><p>{f.a}</p></details>)}</div>
         </section>
       </div>
+
+      <HomeMoreLinks />
 
       <section className="closing">
         <div className="wrap" data-reveal>
